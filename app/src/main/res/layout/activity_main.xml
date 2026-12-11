@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black">
+
+    <org.mozilla.geckoview.GeckoView
+        android:id="@+id/gecko"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:focusable="true"
+        android:focusableInTouchMode="true" />
+
+    <ProgressBar
+        android:id="@+id/progress"
+        style="@android:style/Widget.Material.ProgressBar.Horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="4dp"
+        android:layout_gravity="top"
+        android:max="100"
+        android:progressTint="#FF3D7BFF"
+        android:visibility="gone" />
+
+    <com.tvlite.browser.CursorView
+        android:id="@+id/cursor"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <LinearLayout
+        android:id="@+id/menu"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:background="#EE101418"
+        android:orientation="vertical"
+        android:padding="12dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <Button android:id="@+id/btnBack" style="@style/MenuBtn" android:text="Back" />
+            <Button android:id="@+id/btnForward" style="@style/MenuBtn" android:text="Forward" />
+            <Button android:id="@+id/btnReload" style="@style/MenuBtn" android:text="Reload" />
+            <Button android:id="@+id/btnHome" style="@style/MenuBtn" android:text="Home" />
+
+            <EditText
+                android:id="@+id/url"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="4dp"
+                android:layout_weight="1"
+                android:background="@drawable/btn_bg"
+                android:hint="Search or type a web address"
+                android:imeOptions="actionGo"
+                android:inputType="textUri"
+                android:padding="10dp"
+                android:selectAllOnFocus="true"
+                android:singleLine="true"
+                android:textColor="@android:color/white"
+                android:textColorHint="#99FFFFFF"
+                android:textSize="16sp" />
+
+            <Button android:id="@+id/btnGo" style="@style/MenuBtn" android:text="Go" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button android:id="@+id/btnDesktop" style="@style/MenuBtn" />
+            <Button android:id="@+id/btnAutoFs" style="@style/MenuBtn" />
+            <Button android:id="@+id/btnCursor" style="@style/MenuBtn" />
+            <Button android:id="@+id/btnSetHome" style="@style/MenuBtn" android:text="Set as home page" />
+            <Button android:id="@+id/btnExit" style="@style/MenuBtn" android:text="Exit" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

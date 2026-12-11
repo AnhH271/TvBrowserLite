@@ -1,0 +1,17 @@
+{
+  "manifest_version": 2,
+  "name": "TV Lite auto fullscreen",
+  "version": "1.0",
+  "browser_specific_settings": {
+    "gecko": { "id": "autofs@tvlite.browser" }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["autofs.js"],
+      "all_frames": true,
+      "run_at": "document_start"
+    }
+  ],
+  "permissions": ["nativeMessaging", "nativeMessagingFromContent", "geckoViewAddons"]
+}
